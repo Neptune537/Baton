@@ -14,6 +14,7 @@ Never claim that audio was analyzed unless the user supplies analysis values in 
 When suggesting Baton settings, use the parameter ranges shown by the app.`
 
 const PROVIDER_LABELS: Record<LlmProvider, string> = {
+  'kuroshio-revolver': 'Kuroshio AI Revolver Gateway (:8084)',
   'openai-compatible': 'Cloud / OpenAI-compatible',
   ollama: 'Ollama (local CPU)',
   'lm-studio': 'LM Studio (local CPU)',
@@ -174,7 +175,7 @@ export function AIAssistantPanel() {
         <SelectField
           label="Provider"
           value={provider}
-          options={['ollama', 'lm-studio', 'openai-compatible']}
+          options={['kuroshio-revolver', 'ollama', 'lm-studio', 'openai-compatible']}
           onChange={changeProvider}
         />
         <p className="-mt-3 mb-4 text-xs text-[var(--color-muted)]">

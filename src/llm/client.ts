@@ -1,4 +1,8 @@
-export type LlmProvider = 'openai-compatible' | 'ollama' | 'lm-studio'
+export type LlmProvider =
+  | 'kuroshio-revolver'
+  | 'openai-compatible'
+  | 'ollama'
+  | 'lm-studio'
 
 export type LlmConfig = {
   provider: LlmProvider
@@ -34,6 +38,10 @@ export const LLM_PRESETS: Record<
   LlmProvider,
   Pick<LlmConfig, 'baseUrl' | 'model'>
 > = {
+  'kuroshio-revolver': {
+    baseUrl: 'http://127.0.0.1:8084/v1',
+    model: 'revolver-auto',
+  },
   'openai-compatible': {
     baseUrl: 'https://api.openai.com/v1',
     model: 'gpt-4.1-mini',
